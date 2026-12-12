@@ -30,8 +30,8 @@ typedef struct Allocator {
 } Allocator;
 
 static int SizeToBlockType(size_t size) {
-    if (size == 0) size = 1;
-    if (size > MAX_BLOCK_SIZE) return -1;
+    if (size == 0 || size > MAX_BLOCK_SIZE) 
+        return -1;
 
     int type = 0;
     size_t blockSize = MIN_BLOCK_SIZE;
